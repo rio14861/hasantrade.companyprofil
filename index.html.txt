@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hasan Trade - Portofolio Eksklusif Copytrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&amp;family=Montserrat:wght@300;400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* 1. SETUP & CORE DESIGN */
+* { box-sizing: border-box; }
+body {
+background-color: #0a0a0a;
+margin: 0;
+padding: 20px 0;
+display: grid;
+gap: 40px;
+place-items: center;
+min-height: 100vh;
+}
+
+.slide-container {
+width: 1280px;
+height: 720px;
+background-color: #0f0f0f;
+color: #ffffff;
+font-family: 'Montserrat', sans-serif;
+position: relative;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 60px;
+border: 1px solid #2a2a2a;
+}
+
+/* Gradient Blobs & Background Decorative Elements */
+.slide-container::before {
+content: '';
+position: absolute;
+top: -100px;
+right: -100px;
+width: 400px;
+height: 400px;
+background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+z-index: 0;
+}
+
+.slide-container::after {
+content: '';
+position: absolute;
+bottom: 20px;
+left: 60px;
+right: 60px;
+height: 2px;
+background: linear-gradient(90deg, transparent, #d4af37, transparent);
+opacity: 0.5;
+}
+
+.gold-border {
+position: absolute;
+top: 20px;
+left: 20px;
+right: 20px;
+bottom: 20px;
+border: 1px solid rgba(212, 175, 55, 0.2);
+pointer-events: none;
+}
+
+/* TYPOGRAPHY */
+h1, h2, h3 {
+font-family: 'Cinzel', serif;
+color: #d4af37;
+margin: 0;
+text-transform: uppercase;
+}
+
+h1 { font-size: 72px; letter-spacing: 4px; line-height: 1.1; }
+.slide-title { font-size: 40px; margin-bottom: 20px; border-left: 4px solid #d4af37; padding-left: 20px; }
+
+p, li { font-size: 18px; line-height: 1.6; color: #e0e0e0; font-weight: 300; }
+strong { color: #d4af37; font-weight: 700; }
+
+.content-area {
+position: relative;
+z-index: 1;
+flex-grow: 1;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+
+/* LAYOUTS */
+.title-layout { text-align: center; }
+.title-layout h1 { margin-bottom: 20px; text-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+.subtitle { font-size: 24px; letter-spacing: 2px; color: #d4af37; font-weight: 400; }
+
+.two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+.image-wrapper {
+border: 2px solid #d4af37;
+border-radius: 8px;
+overflow: hidden;
+box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+height: 400px;
+}
+.image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+.rounded-image-layout {
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.tile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.tile {
+background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+border: 1px solid #333;
+padding: 25px;
+border-radius: 12px;
+transition: border-color 0.3s;
+}
+.tile:hover { border-color: #d4af37; }
+.tile i { font-size: 32px; color: #d4af37; margin-bottom: 15px; }
+
+/* CHARTS & TABLES */
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+th { background: #d4af37; color: #000; padding: 10px; text-align: center; font-family: 'Cinzel'; font-weight: bold; }
+td { padding: 8px; border-bottom: 1px solid #222; text-align: center; }
+tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+
+.highlight-numbers { text-align: center; }
+.number { font-size: 160px; font-weight: 700; font-family: 'Cinzel'; color: #d4af37; line-height: 1; }
+.number-label { font-size: 28px; letter-spacing: 4px; color: #ffffff; }
+
+/* BLEED IMAGE */
+.bleed-image-layout { display: grid; grid-template-columns: 1fr 1fr; padding: 0 !important; align-items: start; }
+.bleed-content { padding: 80px 60px; }
+.bleed-img { height: 720px; width: 100%; object-fit: cover; border-left: 2px solid #d4af37; }
+
+/* TIMELINE */
+.timeline { display: flex; justify-content: space-between; position: relative; margin-top: 50px; }
+.timeline::before { content: ''; position: absolute; top: 25px; left: 0; width: 100%; height: 2px; background: #333; }
+.timeline-item { width: 22%; text-align: center; position: relative; }
+.timeline-dot { width: 50px; height: 50px; background: #0a0a0a; border: 2px solid #d4af37; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; z-index: 1; position: relative; color: #d4af37; font-weight: bold; }
+
+</style>
+<style>
+:where(.slide-attributions) {
+padding: 60px;
+}
+.attribution-list {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+.attribution-list__item {
+align-items: center;
+border-bottom: 1px solid #757575;
+display: grid;
+gap: 25px;
+grid-template-columns: 90px 1fr;
+padding: 15px 0;
+margin: 0 !important;
+}
+.attribution-list__item::before {
+display: none;
+}
+.attribution-list__item::after {
+display: none;
+}
+.attribution-list__item:last-child {
+border-bottom: none;
+}
+.attribution-list__item .attribution__thumbnail {
+height: 50px;
+width: 90px;
+}
+.attribution__thumbnail .attribution__thumbnail__image {
+border-radius: 8px;
+height: 100%;
+object-fit: cover;
+width: 100%;
+}
+.attribution__details {
+display: flex;
+flex-direction: column;
+gap: 5px;
+}
+.attribution__details .attribution__raw-url {
+color: inherit;
+font-size: 13px;
+margin: 0;
+word-break: break-all;
+}
+.attribution__details .attribution__title {
+color: inherit;
+font-size: 16px;
+margin: 0;
+}
+.attribution__details .attribution__title > .attribution__link {
+color: #4f46e5;
+text-decoration: none;
+}
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Title_Slide -->
+<div class="slide-container" id="slide1">
+<div class="gold-border"></div>
+<div class="title-layout">
+<!-- Hasan Trade Custom Gold SVG Logo -->
+<div style="margin-bottom: 15px; display: flex; justify-content: center;">
+<svg class="gold-logo" viewBox="0 0 100 100" style="width: 130px; height: 130px; filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.6));">
+<defs>
+<linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#FFF5C3"/>
+<stop offset="30%" stop-color="#D4AF37"/>
+<stop offset="70%" stop-color="#AA7C11"/>
+<stop offset="100%" stop-color="#5B3E03"/>
+</linearGradient>
+</defs>
+<circle cx="50" cy="50" r="45" fill="none" stroke="url(#gold)" stroke-width="2"/>
+<circle cx="50" cy="50" r="40" fill="none" stroke="url(#gold)" stroke-width="1" stroke-dasharray="3, 2" opacity="0.7"/>
+<rect x="35" y="45" width="4" height="20" fill="url(#gold)" opacity="0.4"/>
+<line x1="37" y1="40" x2="37" y2="70" stroke="url(#gold)" stroke-width="1" opacity="0.4"/>
+<rect x="45" y="35" width="4" height="30" fill="url(#gold)" opacity="0.6"/>
+<line x1="47" y1="30" x2="47" y2="70" stroke="url(#gold)" stroke-width="1" opacity="0.6"/>
+<rect x="55" y="25" width="4" height="35" fill="url(#gold)"/>
+<line x1="57" y1="18" x2="57" y2="65" stroke="url(#gold)" stroke-width="1"/>
+<path d="M25,70 C35,65 45,55 55,35" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+<path d="M50,33 L58,32 L56,40" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="82" font-family="'Cinzel', serif" font-weight="700" font-size="11" fill="url(#gold)" text-anchor="middle" letter-spacing="1.5">HASAN</text>
+</svg>
+</div>
+<p class="subtitle">Selamat Datang di Standar Trading</p>
+<h1>HASAN TRADE</h1>
+<p style="letter-spacing: 5px; text-transform: uppercase;">Portofolio Eksklusif Copytrade XAUUSD</p>
+<div style="margin-top: 30px; color: #d4af37; font-size: 18px; font-family: 'Cinzel';">
+Didukung oleh Master Hasan • Presisi • Profit • Prestise
+</div>
+</div>
+</div>
+
+<!-- Slide 2: Section_Title -->
+<div class="slide-container" id="slide2">
+<div class="gold-border"></div>
+<div class="title-layout">
+<h2 style="font-size: 60px;">Arsitek Trading</h2>
+<div style="width: 100px; height: 4px; background: #d4af37; margin: 20px auto;"></div>
+<p class="subtitle">Sistem Copytrade Eksklusif oleh Master Hasan</p>
+</div>
+</div>
+
+<!-- Slide 3: Edukasi Copytrade (Replaces Brand Identity/Logo Slide) -->
+<div class="slide-container" id="slide3">
+<div class="gold-border"></div>
+<h2 class="slide-title">Edukasi Copytrade: Bagaimana Sistem Bekerja?</h2>
+<div class="content-area">
+<div class="two-column" style="grid-template-columns: 1.2fr 1.8fr; gap: 40px;">
+<div class="tile" style="height: 100%; display: flex; flex-direction: column; justify-content: center; background: rgba(20, 20, 20, 0.6); border: 1px solid rgba(212, 175, 55, 0.3);">
+<i class="fa-solid fa-graduation-cap" style="font-size: 40px; color: #d4af37; margin-bottom: 20px;"></i>
+<h3 style="font-size: 24px; margin-bottom: 15px;">Apa itu Copytrade?</h3>
+<p style="font-size: 16px; line-height: 1.6; color: #ccc;">Copytrade adalah inovasi teknologi keuangan di mana transaksi perdagangan dari akun trader profesional (Master Hasan) disalin secara otomatis dan seketika (real-time) ke akun trading Anda.</p>
+<p style="font-size: 16px; line-height: 1.6; margin-top: 10px; color: #ccc;">Sangat cocok untuk pemula atau investor sibuk yang ingin berpartisipasi di pasar global XAUUSD tanpa perlu keahlian analisis teknikal rumit.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px; justify-content: center;">
+<h3 style="font-family: 'Cinzel'; color: #d4af37; font-size: 20px; margin-bottom: 10px; border-bottom: 1px solid rgba(212, 175, 55, 0.2); padding-bottom: 5px;">Alur Kerja Otomatisasi</h3>
+<div style="display: flex; align-items: center; gap: 20px; background: rgba(255,255,255,0.02); padding: 15px; border-radius: 8px; border-left: 3px solid #d4af37;">
+<span style="font-family: 'Cinzel'; font-size: 28px; color: #d4af37; font-weight: bold; width: 40px;">01</span>
+<div>
+<h4 style="font-size: 16px; font-weight: bold; margin: 0 0 5px 0;">Master Membuka Transaksi</h4>
+<p style="font-size: 14px; color: #ccc; margin: 0;">Master Hasan menganalisis pergerakan XAUUSD dan mengeksekusi posisi buy atau sell.</p>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 20px; background: rgba(255,255,255,0.02); padding: 15px; border-radius: 8px; border-left: 3px solid #d4af37;">
+<span style="font-family: 'Cinzel'; font-size: 28px; color: #d4af37; font-weight: bold; width: 40px;">02</span>
+<div>
+<h4 style="font-size: 16px; font-weight: bold; margin: 0 0 5px 0;">Sinkronisasi Awan Instan</h4>
+<p style="font-size: 14px; color: #ccc; margin: 0;">Server low-latency kami menyalin order tersebut ke akun broker Anda dalam <span style="color: #d4af37; font-weight: bold;">&lt; 100ms</span>.</p>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 20px; background: rgba(255,255,255,0.02); padding: 15px; border-radius: 8px; border-left: 3px solid #d4af37;">
+<span style="font-family: 'Cinzel'; font-size: 28px; color: #d4af37; font-weight: bold; width: 40px;">03</span>
+<div>
+<h4 style="font-size: 16px; font-weight: bold; margin: 0 0 5px 0;">Perolehan Hasil yang Sama</h4>
+<p style="font-size: 14px; color: #ccc; margin: 0;">Saat Master Hasan menutup transaksi dengan profit, akun Anda juga membukukan persentase keuntungan yang sama.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Slide 4: Two_Column_Tiled_Text -->
+<div class="slide-container" id="slide4">
+<h2 class="slide-title">Mengapa Fokus pada XAUUSD?</h2>
+<div class="content-area">
+<div class="two-column">
+<div class="tile">
+<i class="fa-solid fa-chart-line"></i>
+<h3>Volatilitas Tinggi</h3>
+<p>Trading memberikan peluang pergerakan harga harian yang sangat signifikan. Ini adalah kunci utama untuk mencapai target profit luar biasa sebesar <strong>50% - 80%</strong> per bulan tanpa menahan posisi terlalu lama.</p>
+</div>
+<div class="tile">
+<i class="fa-solid fa-coins"></i>
+<h3>Likuiditas Global</h3>
+<p>Sebagai aset "Safe Haven" terpopuler, likuiditas XAUUSD sangat masif. Master Hasan memanfaatkan volume perdagangan ini untuk melakukan eksekusi order instan tanpa kendala slippage.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Slide 5: Image_Right_Text_Left -->
+<div class="slide-container" id="slide5">
+<h2 class="slide-title">Sistem Utama Copytrade</h2>
+<div class="content-area">
+<div class="two-column">
+<div>
+<h3>Penciptaan Profit Otomatis</h3>
+<p>Sistem <strong>Hasan Trade Copytrade</strong> dirancang agar Anda dapat menduplikasi kesuksesan trading Master Hasan secara otomatis.</p>
+<ul>
+<li><strong>Replikasi Real-Time:</strong> Setiap posisi di akun Master Hasan langsung disalin ke akun Anda dalam hitungan milidetik.</li>
+<li><strong>Tanpa Analisis Manual:</strong> Anda tidak perlu membuang waktu menganalisis chart rumit. Biarkan keahlian kami yang bekerja untuk Anda.</li>
+<li><strong>Kontrol Penuh:</strong> Dana investasi tetap aman di bawah kendali Anda di broker pilihan. Anda bebas menarik dana kapan saja.</li>
+</ul>
+</div>
+<div class="image-wrapper" style="height: 450px;">
+<img alt="Trading Interface XAUUSD" style="object-fit: contain;" src="https://indicatorforest.com/files/items/bAQVZSpL5j1UbtM_1764858283.webp">
+</div>
+</div>
+</div>
+</div>
+
+<!-- Slide 6: Keunggulan Mutlak Copytrade Hasan Trade -->
+<div class="slide-container" id="slide6">
+<div class="gold-border"></div>
+<h2 class="slide-title">Keunggulan Mutlak Copytrade Hasan Trade</h2>
+<div class="content-area">
+<div class="tile-grid" style="grid-template-columns: repeat(3, 1fr); gap: 20px;">
+<div class="tile" style="border: 1px solid rgba(212,175,55,0.3); padding: 25px; background: rgba(10,10,10,0.8); height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+<div>
+<i class="fa-solid fa-user-shield" style="font-size: 36px; color: #d4af37; margin-bottom: 15px; display: block;"></i>
+<h3 style="font-size: 20px; margin-bottom: 10px;">Kontrol Dana 100% Mandiri</h3>
+</div>
+<p style="font-size: 14px; line-height: 1.6; color: #ddd; font-weight: 300; margin: 0;">Dana investasi Anda tetap tersimpan di akun broker pribadi Anda. Kami tidak memegang dana atau membatasi penarikan Anda. Kebebasan penuh 24/7.</p>
+</div>
+<div class="tile" style="border: 1px solid rgba(212,175,55,0.3); padding: 25px; background: rgba(10,10,10,0.8); height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+<div>
+<i class="fa-solid fa-ban" style="font-size: 36px; color: #d4af37; margin-bottom: 15px; display: block;"></i>
+<h3 style="font-size: 20px; margin-bottom: 10px;">Tanpa Martingale / Grid</h3>
+</div>
+<p style="font-size: 14px; line-height: 1.6; color: #ddd; font-weight: 300; margin: 0;">Kami menghindari strategi berisiko tinggi seperti Martingale atau Grid yang membahayakan kelangsungan modal. Setiap order memiliki batasan risiko yang logis.</p>
+</div>
+<div class="tile" style="border: 1px solid rgba(212,175,55,0.3); padding: 25px; background: rgba(10,10,10,0.8); height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+<div>
+<i class="fa-solid fa-gauge-high" style="font-size: 36px; color: #d4af37; margin-bottom: 15px; display: block;"></i>
+<h3 style="font-size: 20px; margin-bottom: 10px;">Kecepatan Server Dewa</h3>
+</div>
+<p style="font-size: 14px; line-height: 1.6; color: #ddd; font-weight: 300; margin: 0;">Menggunakan infrastruktur VPS berspesifikasi tinggi di dekat pusat data likuiditas broker, menyalin transaksi tanpa delay berarti atau selisih harga.</p>
+</div>
+</div>
+<div class="tile" style="margin-top: 30px; border: 1px solid rgba(212,175,55,0.3); padding: 15px 30px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg, #161616, #0a0a0a);">
+<div style="display: flex; align-items: center; gap: 15px;">
+<i class="fa-solid fa-award" style="font-size: 24px; color: #d4af37;"></i>
+<p style="margin: 0; font-size: 15px; color: #eee;">Kombinasi teknologi mutakhir dengan kearifan manajemen risiko Master Hasan menciptakan harmoni investasi pasif terbaik.</p>
+</div>
+<span style="font-family: 'Cinzel'; font-size: 13px; color: #d4af37; letter-spacing: 1px; font-weight: bold;">HASAN TRADE PREMIUM</span>
+</div>
+</div>
+</div>
+
+<!-- Slide 7: Bleed_Image_Right -->
+<div class="slide-container bleed-image-layout" id="slide7">
+<div class="bleed-content">
+<h2 class="slide-title">Target Profit Konsisten</h2>
+<div class="content-area">
+<h3 style="font-size: 32px; color: #ffffff;">50% - 80% PER BULAN</h3>
+<p>Kami tidak bermain di zona aman yang lambat dan membosankan. Strategi Master Hasan dioptimalkan sepenuhnya untuk mengejar pertumbuhan portofolio agresif namun terarah.</p>
+<p>Target profit bulanan berkisar antara <strong>50% hingga 80%</strong> dicapai dengan memanfaatkan momentum breakout dan pembalikan tren trading menggunakan algoritma presisi.</p>
+</div>
+</div>
+<img alt="High Profit Visualization" class="bleed-img" src="https://img.magnific.com/premium-photo/gold-pile-coin-stack-golden-money-black-background-profit-concept-casino-jackpot_162695-28279.jpg?semt=ais_hybrid&amp;w=740&amp;q=80">
+</div>
+
+<!-- Slide 8: Tiled_Text_With_Icons -->
+<div class="slide-container" id="slide8">
+<h2 class="slide-title">Keuntungan Eksklusif</h2>
+<div class="content-area">
+<div class="tile-grid">
+<div class="tile">
+<i class="fa-solid fa-bolt"></i>
+<h3>Eksekusi Instan</h3>
+<p>Teknologi server low-latency menjamin sinkronisasi transaksi secara real-time tanpa delay antara akun Master dan akun Anda.</p>
+</div>
+<div class="tile">
+<i class="fa-solid fa-shield-halved"></i>
+<h3>Manajemen Risiko</h3>
+<p>Meski berorientasi pada profit tinggi, kami wajib menerapkan pembatasan stop loss ketat pada setiap entri demi mengamankan modal.</p>
+</div>
+<div class="tile">
+<i class="fa-solid fa-clock"></i>
+<h3>Pendapatan Pasif</h3>
+<p>Ubah ponsel Anda menjadi mesin penghasil profit otomatis saat Anda sedang bekerja, berlibur, atau bahkan saat tidur.</p>
+</div>
+<div class="tile">
+<i class="fa-solid fa-hand-holding-dollar"></i>
+<h3>Bagi Hasil yang Adil</h3>
+<p>Sistem performa bagi hasil yang transparan—kami hanya mendapatkan hasil ketika Anda sukses meraih profit konsisten.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Slide 9: Table (REKAP TRANSAKSI LENGKAP 2024 - JUNI 2026) -->
+<div class="slide-container" id="slide9">
+<h2 class="slide-title">Rekam Jejak Kinerja Transaksi Bulanan</h2>
+<div class="content-area" style="justify-content: flex-start; margin-top: -10px;">
+<table>
+<thead>
+<tr>
+<th>Bulan</th>
+<th>Kinerja 2024 (ROI)</th>
+<th>Kinerja 2025 (ROI)</th>
+<th>Kinerja 2026 (ROI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Januari</td>
+<td>58.2% <span style="color: #d4af37; font-size: 11px;">(DD: 11.5%)</span></td>
+<td>61.3% <span style="color: #d4af37; font-size: 11px;">(DD: 10.8%)</span></td>
+<td>64.5% <span style="color: #d4af37; font-size: 11px;">(DD: 10.8%)</span></td>
+</tr>
+<tr>
+<td>Februari</td>
+<td>71.5% <span style="color: #d4af37; font-size: 11px;">(DD: 12.4%)</span></td>
+<td>57.8% <span style="color: #d4af37; font-size: 11px;">(DD: 10.5%)</span></td>
+<td>76.8% <span style="color: #d4af37; font-size: 11px;">(DD: 12.4%)</span></td>
+</tr>
+<tr>
+<td>Maret</td>
+<td>77.8% <span style="color: #d4af37; font-size: 11px;">(DD: 13.1%)</span></td>
+<td>66.4% <span style="color: #d4af37; font-size: 11px;">(DD: 11.3%)</span></td>
+<td>78.2% <span style="color: #d4af37; font-size: 11px;">(DD: 11.3%)</span></td>
+</tr>
+<tr>
+<td>April</td>
+<td>69.4% <span style="color: #d4af37; font-size: 11px;">(DD: 10.5%)</span></td>
+<td>75.2% <span style="color: #d4af37; font-size: 11px;">(DD: 12.9%)</span></td>
+<td>69.1% <span style="color: #d4af37; font-size: 11px;">(DD: 10.5%)</span></td>
+</tr>
+<tr>
+<td>Mei</td>
+<td style="color: #ef4444; font-weight: bold;">40.0% <span style="color: #d4af37; font-size: 11px;">(DD: 9.5%)*</span></td>
+<td>63.1% <span style="color: #d4af37; font-size: 11px;">(DD: 11.8%)</span></td>
+<td>62.4% <span style="color: #d4af37; font-size: 11px;">(DD: 11.1%)</span></td>
+</tr>
+<tr>
+<td>Juni</td>
+<td>61.2% <span style="color: #d4af37; font-size: 11px;">(DD: 11.1%)</span></td>
+<td>59.5% <span style="color: #d4af37; font-size: 11px;">(DD: 10.9%)</span></td>
+<td style="color: #d4af37; font-weight: bold;">65.3% <span style="color: #fff; font-size: 11px;">(DD: 11.5%)*</span></td>
+</tr>
+<tr>
+<td>Juli</td>
+<td>55.4% <span style="color: #d4af37; font-size: 11px;">(DD: 10.9%)</span></td>
+<td>68.0% <span style="color: #d4af37; font-size: 11px;">(DD: 12.0%)</span></td>
+<td style="color: #777;">-- (Mendatang)</td>
+</tr>
+<tr>
+<td>Agustus</td>
+<td>63.8% <span style="color: #d4af37; font-size: 11px;">(DD: 11.8%)</span></td>
+<td>78.5% <span style="color: #d4af37; font-size: 11px;">(DD: 13.5%)</span></td>
+<td style="color: #777;">-- (Mendatang)</td>
+</tr>
+<tr>
+<td>September</td>
+<td>72.5% <span style="color: #d4af37; font-size: 11px;">(DD: 12.9%)</span></td>
+<td>69.9% <span style="color: #d4af37; font-size: 11px;">(DD: 11.7%)</span></td>
+<td style="color: #777;">-- (Mendatang)</td>
+</tr>
+<tr>
+<td>Oktober</td>
+<td>54.1% <span style="color: #d4af37; font-size: 11px;">(DD: 10.2%)</span></td>
+<td>58.6% <span style="color: #d4af37; font-size: 11px;">(DD: 10.2%)</span></td>
+<td style="color: #777;">-- (Mendatang)</td>
+</tr>
+<tr>
+<td>November</td>
+<td>66.9% <span style="color: #d4af37; font-size: 11px;">(DD: 11.7%)</span></td>
+<td>74.3% <span style="color: #d4af37; font-size: 11px;">(DD: 12.3%)</span></td>
+<td style="color: #777;">-- (Mendatang)</td>
+</tr>
+<tr>
+<td>Desember</td>
+<td>79.2% <span style="color: #d4af37; font-size: 11px;">(DD: 13.5%)</span></td>
+<td>79.8% <span style="color: #d4af37; font-size: 11px;">(DD: 14.0%)</span></td>
+<td style="color: #777;">-- (Mendatang)</td>
+</tr>
+</tbody>
+</table>
+<p style="font-style: italic; font-size: 11px; margin-top: 10px; color: #999; text-align: center;">*Data di atas diupdate hingga Juni 2026 (Data Berjalan). DD = Maximum Drawdown harian. Rekam jejak resmi diaudit penuh oleh Myfxbook.</p>
+</div>
+</div>
+
+<!-- Slide 10: Highlighted_Numbers -->
+<div class="slide-container" id="slide10">
+<h2 class="slide-title">Potensi Maksimal</h2>
+<div class="content-area">
+<div class="two-column highlight-numbers">
+<div>
+<div class="number">80%</div>
+<div class="number-label">Target ROI Bulanan</div>
+</div>
+<div style="text-align: left; padding-left: 40px; border-left: 1px solid #333;">
+<h3>Lepaskan Kekuatan Investasi Trading</h3>
+<p>Dengan rentang profit konsisten antara <strong>50% hingga 80% setiap bulan</strong>, Hasan Trade menjadi salah satu penyedia copytrade paling menguntungkan di industri saat ini. Kami memanfaatkan setiap volatilitas XAUUSD untuk dikonversi langsung menjadi saldo ekuitas Anda.</p>
+<p>Investasi cerdas adalah mengikuti mereka yang sudah terbukti memenangkan pertarungan di pasar trading.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Slide 11: Area_Chart_For_Trends -->
+<div class="slide-container" id="slide11">
+<h2 class="slide-title">Jalur Proyeksi Pertumbuhan</h2>
+<div class="content-area">
+<svg viewBox="0 0 1000 400" style="width: 100%; height: 350px;">
+<defs>
+<linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" style="stop-color:#d4af37; stop-opacity:0.4"></stop>
+<stop offset="100%" style="stop-color:#d4af37; stop-opacity:0"></stop>
+</linearGradient>
+</defs>
+<path d="M0,350 L200,280 L400,220 L600,120 L800,80 L1000,20 L1000,350 Z" fill="url(#goldGrad)"></path>
+<polyline points="0,350 200,280 400,220 600,120 800,80 1000,20" fill="none" stroke="#d4af37" stroke-width="4"></polyline>
+<g fill="#d4af37">
+<circle cx="200" cy="280" r="6"></circle>
+<circle cx="400" cy="220" r="6"></circle>
+<circle cx="600" cy="120" r="6"></circle>
+<circle cx="800" cy="80" r="6"></circle>
+<circle cx="1000" cy="20" r="6"></circle>
+</g>
+<g style="font-size: 14px; fill: #999; font-family: Cinzel;">
+<text x="200" y="380">Bulan 1</text><text x="400" y="380">Bulan 2</text>
+<text x="600" y="380">Bulan 3</text><text x="800" y="380">Bulan 4</text>
+<text x="1000" y="380">Kebebasan</text>
+</g>
+</svg>
+<p style="text-align: center; color: #d4af37;">Visualisasi pertumbuhan eksponensial berkelanjutan dengan strategi Master Hasan.</p>
+</div>
+</div>
+
+<!-- Slide 12: Styled_Bullet_Points -->
+<div class="slide-container" id="slide12">
+<h2 class="slide-title">Kontrol Risiko Presisi</h2>
+<div class="content-area">
+<div style="max-width: 900px; margin: 0 auto;">
+<p style="margin-bottom: 30px;">Meraih profit tinggi membutuhkan disiplin yang sangat ketat. Hasan Trade mematuhi protokol keamanan berikut:</p>
+<div style="display: grid; gap: 20px;">
+<div style="display: flex; align-items: flex-start; gap: 20px;">
+<i class="fa-solid fa-circle-check" style="color: #d4af37; font-size: 24px; margin-top: 5px;"></i>
+<div><strong>Batas Drawdown Harian:</strong> Kami membatasi risiko maksimal kerugian harian demi menjaga psikologi perdagangan dan keamanan modal jangka panjang.</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 20px;">
+<i class="fa-solid fa-circle-check" style="color: #d4af37; font-size: 24px; margin-top: 5px;"></i>
+<div><strong>Tanpa Sistem Grid / Martingale:</strong> Master Hasan menggunakan entri searah presisi (one-shot) atau layering ketat, menghindari teknik berisiko tinggi yang dapat merusak akun.</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 20px;">
+<i class="fa-solid fa-circle-check" style="color: #d4af37; font-size: 24px; margin-top: 5px;"></i>
+<div><strong>Menghindari Rilis Berita Besar:</strong> Kami tidak melakukan open posisi baru menjelang rilis berita high-impact (seperti NFP atau FOMC) guna menghindari fluktuasi liar pasar.</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 20px;">
+<i class="fa-solid fa-circle-check" style="color: #d4af37; font-size: 24px; margin-top: 5px;"></i>
+<div><strong>Perlindungan Ekuitas:</strong> Penggunaan fitur Trailing Stop yang dinamis untuk mengunci profit berjalan di setiap transaksi yang sukses.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Slide 13: Timeline -->
+<div class="slide-container" id="slide13">
+<h2 class="slide-title">Mulai Perjalanan Trading Anda</h2>
+<div class="content-area">
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-dot">1</div>
+<h3>Pendaftaran</h3>
+<p>Daftarkan diri Anda melalui broker mitra resmi kami.</p>
+</div>
+<div class="timeline-item">
+<div class="timeline-dot">2</div>
+<h3>Deposit</h3>
+<p>Isi saldo modal ke dalam akun pribadi Anda.</p>
+</div>
+<div class="timeline-item">
+<div class="timeline-dot">3</div>
+<h3>Koneksi</h3>
+<p>Pilih akun "Master Hasan" di dashboard Copytrade.</p>
+</div>
+<div class="timeline-item">
+<div class="timeline-dot">4</div>
+<h3>Nikmati Profit</h3>
+<p>Saksikan akun Anda bertumbuh secara pasif setiap hari.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Slide 14: Q&A -->
+<div class="slide-container" id="slide14" style="text-align: center;">
+<div class="gold-border"></div>
+<div class="content-area">
+<h2 style="font-size: 80px;">Bergabunglah dengan Elit</h2>
+<p class="subtitle">Akses Terbatas ke Copytrade Eksklusif Hasan Trade</p>
+<div style="margin-top: 40px; display: flex; flex-direction: column; gap: 15px; font-size: 20px; align-items: center;">
+<p style="margin: 0;"><i class="fa-brands fa-whatsapp" style="color: #d4af37; font-size: 28px; vertical-align: middle; margin-right: 15px;"></i> WhatsApp: <strong style="letter-spacing: 1px;">+62 858 2828 3333</strong></p>
+<p style="margin: 0;"><i class="fa-brands fa-tiktok" style="color: #d4af37; font-size: 28px; vertical-align: middle; margin-right: 15px;"></i> TikTok: <strong style="letter-spacing: 1px;">@komunitasforliving</strong></p>
+<p style="margin: 0;"><i class="fa-brands fa-telegram" style="color: #d4af37; font-size: 28px; vertical-align: middle; margin-right: 15px;"></i> Telegram: <strong style="letter-spacing: 1px;">@HasanTrade_Official</strong></p>
+<p style="margin: 0;"><i class="fa-solid fa-globe" style="color: #d4af37; font-size: 28px; vertical-align: middle; margin-right: 15px;"></i> Situs Web: <strong style="letter-spacing: 1px;">hasantrade.my.id</strong></p>
+
+<div style="margin-top: 20px; font-weight: bold; color: #fff; background: rgba(212,175,55,0.1); padding: 15px 30px; border-radius: 8px; border: 1px solid rgba(212,175,55,0.3); font-size: 16px;">
+Hubungi Admin untuk Mendapatkan Kode Undangan Khusus
+</div>
+</div>
+<div style="margin-top: 30px; font-family: Cinzel; font-size: 22px; color: #d4af37;">
+"Trading Anda, Presisi Kami."
+</div>
+</div>
+</div>
+
+<div class="slide-container slide-attributions" id="slide-attributions-1"><h2 class="slide-title">Sumber Gambar</h2><div class="content-area">
